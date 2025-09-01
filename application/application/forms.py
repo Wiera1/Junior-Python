@@ -1,0 +1,13 @@
+from django import forms
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.models import User
+
+
+class UserRegisterForm(UserCreationForm):
+    first_name = forms.CharField(max_length=150, required=True, label='Имя')
+    last_name = forms.CharField(max_length=150, required=True, label='Фамилия')
+    email = forms.EmailField(required=True, label='Email')
+
+    class Meta:
+        models = User
+        fields = ('username', 'first_name', 'last_name', 'email', 'password', 'password2')
